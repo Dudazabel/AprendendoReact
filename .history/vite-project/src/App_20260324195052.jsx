@@ -1,0 +1,27 @@
+import StatusCard from './components/StatusCard'
+import React, { useState } from 'react';
+
+function App() {
+
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <main>
+      <StatusCard setor="Linha de Montagem" status="Ativo" cor="green" />
+      <StatusCard setor="Manutenção" status="Pausado" cor="yellow" />
+      <StatusCard setor="Expedição" status="Erro Crítico" cor="red" />
+      <StatusCard setor="Ferramentaria" status="Ativo" cor="blue"/>
+    </main>
+    <div>
+      <p>Você clicou {count} vezes</p>
+      {/* Usamos a função setCount para modificar o estado */}
+      <button onClick={() => setCount(count + 1)}>
+        Clique aqui
+      </button>
+    </div>
+    </>
+  )
+}
+
+export default App
